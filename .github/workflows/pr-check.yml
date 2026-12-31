@@ -1,0 +1,14 @@
+name: PR CHECK
+on:
+  pull_request:
+    branches: [develop]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "Branch: ${{github.head_ref}}"
+          echo "Actor: ${{github.actor}}"
